@@ -1,0 +1,12 @@
+# TRI — TERMINOLOGY INDEX
+- **TRI:** the hero's adaptive reactor-combat platform.
+- **Source-Core:** the energy heart powering armor, weapons, and abilities.
+- **Core Surge:** a high-output radial energy discharge.
+- **Plasma Pulse:** a quick, aimed energy projectile.
+- **Heavy Cannon:** a slower, high-damage energy shot.
+- **Laser Rifle:** sustained rapid-fire weapon system.
+- **Team-Index:** the resistance unit allied with Captain Rohit.
+- **TERMINUS:** the hostile machine intelligence.
+- **War-form:** a corrupted combat chassis controlled by TERMINUS.
+- **Mission Core:** a destructible industrial power node.
+- **Boss Phase:** an escalation state triggered by boss health thresholds.
