@@ -4,5 +4,5 @@ const IC={KeyJ:'M12 7a5 5 0 1 0 .1 0M12 1v3M20 4l-2 2M23 12h-3M20 20l-2-2M4 4l2 
 const svg=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 function quality(){ren.setPixelRatio(CFG.quality?Math.min(window.devicePixelRatio||1,1.5):1);bloom.enabled=!!CFG.quality;ren.shadowMap.enabled=!!CFG.quality;size()}
 const tall=window.matchMedia?matchMedia('(orientation:portrait) and (pointer:coarse)'):{};
-function go(i){hits=0;until=0;booms=[];start(i);AC&&AC.resume&&AC.resume();shown=0;k={};$('#h').hidden=false;$('#msg').hidden=true;world();intro=7;vil=make({k:L[8],boss:L[8].length>1,s:T[L[8]][4]});vil.position.set(40,0,0);$('#h').hidden=true;$('#intro').hidden=false;$('#intro h2').textContent=L[9];$('#intro p').textContent=L[7]+' Tap to begin.';try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
-function menu(){state='menu';intro=0;$('#intro').hidden=true;$('#m').style.display='block';$('#h').hidden=true;$('#msg').hidden=true;tab('Map');world()}
+function go(i){hits=0;until=0;booms=[];start(i);AC&&AC.resume&&AC.resume();shown=0;k={};$('#h').hidden=false;$('#msg').hidden=true;world();deploy();try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
+function menu(){state='menu';cine=null;$('#intro').hidden=true;$('#m').style.display='block';$('#h').hidden=true;$('#msg').hidden=true;tab('Map');world()}

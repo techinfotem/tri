@@ -3,9 +3,9 @@ let ship;const goal=()=>10+(lv/4|0);
 function flight(dt){t+=dt;shake*=.88;if(p.dead){p.dead+=dt;if(p.dead>2)reset();return}
 if(!p.fly){p.fly=1;p.x=900;p.y=350;p.kills=0;A=[]}
 const S=SUITS[CFG.suit],wp=WPN[p.w?CFG.w2:CFG.w1];p.inv-=dt;p.cool-=dt;p.en=Math.min(100,p.en+dt*5*S[6]);p.f=1;
-p.x=cl(p.x+((k.KeyD?1:0)-(k.KeyA?1:0))*420*dt,600,1500);p.y=cl(p.y+((k.KeyS?1:0)-(k.KeyW?1:0))*360*dt,170,560);
+p.x=cl(p.x+((k.KeyD?1:0)-(k.KeyA?1:0))*420*SHIPS[CFG.ship][2]*dt,600,1500);p.y=cl(p.y+((k.KeyS?1:0)-(k.KeyW?1:0))*360*SHIPS[CFG.ship][2]*dt,170,560);
 if(hit.KeyQ)p.w^=1;
-if((k.KeyJ||k.KeyL)&&!(p.cool>0)){p.cool=Math.max(.1,wp[2]*.7);for(let i=0;i<wp[4];i++)for(const q of[-18,18]){shoot(p.x+90,p.y+q,wp[5],(i-(wp[4]-1)/2)*70,'p',wp[3]*.7);B[B.length-1].c=wp[8]}snd(900,.1,'square',.04)}
+if((k.KeyJ||k.KeyL)&&!(p.cool>0)){p.cool=Math.max(.1,wp[2]*.7);for(let i=0;i<wp[4];i++)for(const q of[[-18,18],[-30,0,30],[-40,-14,14,40]][SHIPS[CFG.ship][3]-1]){shoot(p.x+90,p.y+q,wp[5],(i-(wp[4]-1)/2)*70,'p',wp[3]*.7);B[B.length-1].c=wp[8]}snd(900,.1,'square',.04)}
 if((hit.KeyE||hit.KeyK)&&p.en>=25){p.en-=25;for(const e of E.filter(e=>!e.die).slice(0,5)){shoot(p.x,p.y,300,-200,'p',90);Object.assign(B[B.length-1],{tg:e,l:2.5,c:'#ff8a20'})}snd(200,.5,'square',.08,900)}
 spawnT-=dt;if(spawnT<0&&E.length<4+(lv/15|0)){const big=R()<.2,hp=(big?160:40)*(1+lv*.04)*(.6+.4*CFG.diff);E.push({k:'d',big,x:p.x+950,y:260+R()*380,hp,max:hp,s:big?1.6:.8,f:-1,t:0,cd:1+R(),st:0,v:(big?110:220)+lv*3});spawnT=1.3-lv*.015}
 for(const e of E){e.t+=dt;if(e.die){e.die-=dt;continue}e.x-=e.v*dt;e.y+=Math.sin(e.t*2)*90*dt;e.cd-=dt;const ey=e.y-90;
