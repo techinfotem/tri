@@ -16,7 +16,7 @@ const V1=new V.Vector3,V2=new V.Vector3,Q1=new V.Quaternion,Q2=new V.Quaternion,
 function anchor(root,bone){const g=new V.Group;bone.add(g);root.updateMatrixWorld(true);g.quaternion.copy(bone.getWorldQuaternion(Q1)).invert();g.scale.setScalar(1/bone.getWorldScale(V1).x);return g}
 function rig(o){j_limbs=null;const good=o.hero||o.ally,src=GL[good?'s':'x'],root=new V.Group,body=grp(root),m=V.SkeletonUtils.clone(src.scene);body.add(m);if(good)m.rotation.y=Math.PI;
 m.traverse(c=>{if(!c.isMesh)return;c.frustumCulled=false;let M;const jt=/joint/i.test(c.name);
-if(good){M=c.material.clone();M.color.set(o.hero?'#47639c':'#8d9a86');M.metalness=.6;M.roughness=.36;if(/visor/i.test(c.name)){M.map=null;M.emissive.set(o.trim);M.emissiveIntensity=3}}
+if(good){M=c.material.clone();M.color.set(o.hero?SUITS[CFG.suit][1]:'#8d9a86');M.metalness=.6;M.roughness=.36;if(/visor/i.test(c.name)){M.map=null;M.emissive.set(o.trim);M.emissiveIntensity=3}}
 else{M=mat(jt?'#3a0806':o.liquid?'#06090c':'#15161a',1,o.liquid?.06:.27);if(jt){M.emissive.set(o.trim);M.emissiveIntensity=.45}}M.skinning=true;c.material=M});
 const b=n=>m.getObjectByName('mixamorig'+n),mx=new V.AnimationMixer(m),acts=['idle','walk','run'].map((n,i)=>{const a=mx.clipAction(src.animations.find(c=>c.name.toLowerCase()==n));a.play();a.setEffectiveWeight(i?0:1);return a});
 mx.update(Math.random());
@@ -30,7 +30,11 @@ for(let i=0;i<5;i++)mesh(chest,sp(.022),lit,0,.1-i*.09,-.14);const h=anchor(root
 for(const q of[-1,1])for(const[x,y,l]of[[.19,.17,.34],[.26,.11,.24],[.09,.12,.2]])mesh(chest,new V.ConeGeometry(.035,l,5),dark,q*x,y,-.1).rotation.set(-.6,0,-q*.7);
 glow(chest,o.trim,.16,0,0,.16);mesh(chest,new V.OctahedronGeometry(.05),lit,0,0,.13);
 for(const[s,q]of[['Left',1],['Right',-1]]){const hand=anchor(root,b(s+'Hand'));for(let i=-1;i<2;i++)mesh(hand,new V.ConeGeometry(.016,.26,4),steel,q*.19,-.01,i*.035).rotation.z=-q*1.5708}}
-j.limbs=j_limbs;const gun=grp(root),sword=grp(root);
+j.limbs=j_limbs;if(!good){const h=anchor(root,b('Head'));
+if('al'.includes(o.k)||o.k=='colossus'){mesh(h,sp(.1,20),mat('#0c0e12',1,.12),0,.2,-.17,.85,.75,2.3);for(let i=0;i<5;i++)mesh(h,sp(.018),lit,0,.29-i*.012,-.06-i*.07)}
+if(o.k=='h'||o.k=='titan')for(const q of[-1,1]){mesh(chest,cy(.08,.11,.6,8),dark,q*.34,.3,0).rotation.x=1.5708;glow(chest,o.trim,.25,q*.34,.3,.34)}
+if(o.k=='s'){mesh(h,sp(.055),lit,0,.1,.19);mesh(chest,cy(.05,.07,.9),steel,-.3,0,.25).rotation.x=1.5708}}
+const gun=grp(root),sword=grp(root);
 mesh(gun,bx(.075,.36,.12),dark,0,-.1);mesh(gun,cy(.022,.022,.36),steel,0,-.45,.02);mesh(gun,cy(.036,.036,.1),dark,0,-.6,.02);mesh(gun,cy(.028,.028,.2),dark,0,-.08,.1);mesh(gun,bx(.05,.08,.15),dark,0,-.15,-.11);mesh(gun,bx(.06,.2,.09),dark,0,.17,-.02);mesh(gun,bx(.08,.22,.018),lit,0,-.12,.01);
 j.flash=glow(gun,'#aee8ff',.55,0,-.72,.02);j.flash.visible=false;
 mesh(sword,bx(.012,1,.065),mat('#fff',0,.2,o.trim,3.5),0,-.6);mesh(sword,bx(.04,.2,.04),dark,0,0);mesh(sword,bx(.05,.025,.16),steel,0,-.1);for(let i=1;i<6;i++)glow(sword,o.trim,.26,0,-i*.2);
