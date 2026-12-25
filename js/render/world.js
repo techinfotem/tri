@@ -1,0 +1,49 @@
+function world(){if(scene)free(scene);booms=[];scene=new V.Scene;rp.scene=scene;M3=new Map;const l=state=='menu'?LV[0]:L,neon=ATM[CFG.sky]?ATM[CFG.sky][2]:l[4],bg=new V.Color(ATM[CFG.sky]?ATM[CFG.sky][1]:l[3]).multiplyScalar(.22);scene.background=bg;scene.fog=new V.FogExp2(bg,.032);scene.environment=ENV;
+scene.add(new V.HemisphereLight('#9ab8d8','#08060a',.3));sun=new V.DirectionalLight('#ffe8da',1.25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun,sun.target);const rim=new V.DirectionalLight(neon,.9);rim.position.set(-3,2,-5);scene.add(rim);
+mesh(scene,bx(60,.5,5),floorMat(),18,-.26).receiveShadow=true;const lit=mat('#000',0,1,neon,1.6),steel=mat('#1a212c',.9,.35);
+for(const z of[-2.45,2.45])mesh(scene,bx(60,.04,.05),lit,18,0,z);for(let x=-8;x<46;x+=1.4)mesh(scene,bx(.04,.01,4.8),mat('#05070a'),x,0,0);
+for(let x=-4;x<42;x+=3.5){mesh(scene,cy(.12,.18,3.4,8),steel,x,1.4,-3.2);mesh(scene,bx(.05,1.6,.05),lit,x,1.6,-3);glow(scene,neon,1.1,x,2.4,-2.95)}
+mesh(scene,cy(.14,.14,60),steel,18,2.9,-3.4).rotation.z=Math.PI/2;
+const c=document.createElement('canvas');c.width=64;c.height=128;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,64,128);for(let i=0;i<150;i++){g.fillStyle=R()<.3?neon:R()<.5?'#c9d8e8':'#26405a';g.fillRect((R()*10|0)*6+2,(R()*31|0)*4+1,3,2)}
+const tex=new V.CanvasTexture(c),bm=new V.MeshStandardMaterial({color:'#121822',metalness:.7,roughness:.3,emissive:'#fff',emissiveIntensity:.45,emissiveMap:tex}),m=state=='menu'?0:n;
+const geo=[bx(1,1,1),cy(.35,.5,1),cy(.2,.6,1,6),bx(1,1,1),cy(.45,.45,1,20),bx(1,1,1),bx(1,1,1),cy(.4,.55,1,8),tor(.5,.06),new V.OctahedronGeometry(.6)][m];
+for(let i=0;i<90;i++){const h=2+R()*(m==3?6:11),w=1+R()*2,o=mesh(scene,geo,bm,R()*60-12,h/2-(m==3?7:2),-7-R()*30,w,m==8?w:h,w);o.castShadow=false;if(m==5)o.rotation.z=R()-.5;if(i%5==0)glow(scene,m==5||m==7?'#ff6a18':neon,3,o.position.x,h*.7,o.position.z+1.5)}
+if(m==8)mesh(scene,sp(12,40),mat('#33224a',.1,.9),24,-4,-45);
+if(m==5||m==6)for(let i=0;i<5;i++){const s=grp(scene,i*11-4,5+R()*2,-12);mesh(s,cy(.5,.9,5,6),steel).rotation.z=Math.PI/2;mesh(s,bx(1.6,.15,3),steel);glow(s,neon,1.6,-2.6)}
+const pts=(N,col,size)=>{const q=new V.BufferGeometry;q.setAttribute('position',new V.BufferAttribute(new Float32Array(N*3),3));const o=new V.Points(q,new V.PointsMaterial({color:col,size,map:DOT,transparent:true,depthWrite:false,blending:V.AdditiveBlending}));o.frustumCulled=false;scene.add(o);return o};
+rain=pts(700,m==7||m==5?'#ff8a30':'#8fc4ff',.05);const a=rain.geometry.attributes.position;for(let i=0;i<700;i++)a.setXYZ(i,R()*20-10,R()*8,R()*10-6);sparks=pts(400,'#ffb45a',.14);
+const add3=new V.MeshBasicMaterial({color:'#8ee8ff',transparent:true,opacity:.45,blending:V.AdditiveBlending,side:V.DoubleSide,depthWrite:false});
+ring=mesh(scene,tor(1,.04),add3);ring.visible=false;{const g=new V.BufferGeometry,c=new Float32Array(84),ix=[];for(let i=0;i<14;i++){const k=(1-i/14)**2;c.set([.1*k,.5*k,k,.6*k,.95*k,k],i*6);if(i<13){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}
+g.setIndex(ix);g.setAttribute('color',new V.BufferAttribute(c,3));g.setAttribute('position',new V.BufferAttribute(new Float32Array(84),3));
+arc=mesh(scene,g,new V.MeshBasicMaterial({vertexColors:true,transparent:true,blending:V.AdditiveBlending,side:V.DoubleSide,depthWrite:false}));arc.frustumCulled=false;arc.visible=false;hist=[]}
+hero=rig({hero:1,mat:mat('#0c1016',.8,.42),plate:mat('#1b232f',.95,.26),trim:SUITS[CFG.suit][2]});scene.add(hero.root);sky(neon);epic(neon);apocalypse(neon);ship=battleship(neon);scene.add(ship);ship.visible=false;dress(state=='menu'?0:n,neon);hero.root.traverse(o=>o.castShadow=true);au=pts(90,'#2fbcff',.075);halo=glow(scene,'#0b55c8',2);halo.material.opacity=.42;
+disc=mesh(scene,new V.RingGeometry(.38,.5,48),add3);disc.rotation.x=-1.5708;
+if(state!='menu'&&L[2]!='survive'&&!['titan','core','colossus','flight'].includes(L[2])){mesh(scene,tor(1.3,.09),lit,35,1.4,-.6).rotation.y=1.2;glow(scene,neon,3,35,1.4,-.6)}}
+let atmo=[];
+function sky(neon){atmo=[];const add=(c,s,x,y,z,op)=>{const o=glow(scene,c,s,x,y,z);o.material.opacity=op;return o};
+for(let i=0;i<16;i++){const x=R()*56-9,o=add(i%3?'#2a3a50':neon,8,x,R()*2,-3-R()*8,.16);atmo.push(t=>o.position.x=x+Math.sin(t*.25+i)*1.5)}
+for(let i=0;i<6;i++){const o=mesh(scene,new V.ConeGeometry(1.3,18,16,1,true),new V.MeshBasicMaterial({color:neon,transparent:true,opacity:.045,blending:V.AdditiveBlending,depthWrite:false,side:V.DoubleSide}),i*9-4,7,-15);o.castShadow=false;atmo.push(t=>o.rotation.z=Math.sin(t*.4+i*2)*.55)}
+for(let i=0;i<7;i++){const o=add('#ff5a14',4,i*7-4,1+i%3*2,-13,0);atmo.push(t=>{const k=(t*.3+i*.37)%1;o.material.opacity=Math.max(0,1-k*4);o.scale.setScalar(2+k*14)})}}
+const STORY=['2091. The Termins seized the city in a single night. Captain Rohit goes in first.','Every Termin is born here. Destroy the production cores.','Liquid metal is rising from the harbour. Something huge leads it.','The sky bridges are the only road to the lab. Hover when they swarm.','The Termins are building a weapon powered by the Source.','Team-Index is surrounded. Hold for sixty seconds.','The resistance moves at dawn. Lead your soldiers forward.','The Titan War Engine guards the forge. Bring it down.','The command signal comes from orbit. Cut the arrays.','The Source is awake. End the Termins, Captain.'];
+let beam,jets,palm,set=[];
+function epic(neon){const M=(c,e,i)=>mat(c,.95,.25,e,i),add=(c,o)=>new V.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:V.AdditiveBlending,depthWrite:false,side:V.DoubleSide});set=[];
+const ship=grp(scene,14,9,-20);mesh(ship,cy(3,7,1.1,10),M('#0b0d12'));mesh(ship,cy(1.6,2.6,1.2,10),M('#151a22'),0,1);for(const r of[4,5.6,7])mesh(ship,tor(r,.07),M('#000','#ff2418',3),0,-.3).rotation.x=1.5708;const ray=mesh(ship,cy(.35,1.7,11,16),add('#ff2418',.16),0,-6);glow(ship,'#ff2418',5,0,-.8);
+set.push(t=>{ship.position.x=camX+Math.sin(t*.15)*7;ship.rotation.y=t*.25;ray.material.opacity=.1+Math.abs(Math.sin(t*2.3))*.14});
+const core=grp(scene,26,3.5,-11),rings=[1.4,1.9,2.4].map(r=>mesh(core,tor(r,.09),M('#222a36',neon,.5)));mesh(core,new V.IcosahedronGeometry(.7,1),M('#000',neon,2.5));glow(core,neon,6);set.push(t=>rings.forEach((r,i)=>r.rotation.set(t*(.5+i*.3),t*(.9-i*.2),0)));
+for(let i=0;i<4;i++){const f=grp(scene);mesh(f,new V.ConeGeometry(.25,1.5,3),M('#10151d')).rotation.z=-1.5708;mesh(f,bx(2.2,.03,.03),add(i%2?'#ff3a20':neon,.7),-1.7);set.push(t=>f.position.set(((t*(7+i*2)+i*13)%44)-8,4+i*.8,-7-i*2))}
+const bolt=mesh(scene,cy(.04,.12,16,5),add('#cfe4ff',.9),0,6,-18);set.push(t=>{const q=t%4.3;bolt.visible=q<.12||q>.2&&q<.27;bolt.position.x=camX+((t/4.3|0)*7%17)-8});
+beam=grp(scene);for(const[r,c,o]of[[.07,'#ffffff',1],[.17,'#49d4ff',.7],[.34,'#1466ff',.3]])mesh(beam,cy(r,r,9,16),add(c,o),4.5).rotation.z=1.5708;glow(beam,'#8fe6ff',1.6);beam.visible=false;
+jets=grp(scene);for(const q of[-1,1]){mesh(jets,new V.ConeGeometry(.075,.6,10),add('#6fd8ff',.85),0,-.22,q*.12).rotation.x=Math.PI;glow(jets,'#2fa8ff',.5,0,.05,q*.12)}
+palm=glow(scene,'#bdf1ff',.8);palm.visible=false}
+const free=o=>o.traverse(c=>{if(c.geometry&&!c.isSkinnedMesh)c.geometry.dispose();if(c.material)c.material.dispose()});
+let booms=[];
+function blow(x,y,s){const add=(o,f)=>booms.push({o,f,l:.8}),fl=glow(scene,'#ffb060',1,x,y,.3);add(fl,a=>{fl.scale.setScalar(s*(1+(.8-a)*5));fl.material.opacity=Math.max(0,a*1.6-.4)});
+const r=mesh(scene,tor(1,.025),new V.MeshBasicMaterial({color:'#ffd9a0',transparent:true,blending:V.AdditiveBlending}),x,y,0);add(r,a=>{r.scale.setScalar(.1+(.8-a)*s*3);r.material.opacity=a});
+const dm=mat('#20242c',1,.3,'#ff3a10',.7);for(let i=0;i<14;i++){const c=mesh(scene,new V.TetrahedronGeometry(.09*s),dm,x,y,0),vx=(R()-.5)*7,vy=R()*6,vz=(R()-.5)*3;add(c,a=>{const q=.8-a;c.position.set(x+vx*q,Math.max(.05,y+vy*q-9*q*q),vz*q);c.rotation.set(q*9,q*7,0)})}}
+function floorMat(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#8a93a0';g.fillRect(0,0,256,256);for(let i=0;i<900;i++){g.fillStyle=R()<.5?'#6f7884':'#a9b4c2';g.fillRect(R()*256,R()*256,R()*26,1)}g.strokeStyle='#15181d';g.lineWidth=5;for(const[x,y,w,h]of[[4,4,120,248],[132,4,120,120],[132,132,120,120]]){g.strokeRect(x,y,w,h);for(const q of[x+10,x+w-10])for(const z of[y+10,y+h-10]){g.fillStyle='#dde';g.fillRect(q-2,z-2,4,4)}}
+const t=new V.CanvasTexture(c);t.wrapS=t.wrapT=V.RepeatWrapping;t.repeat.set(24,2);return new V.MeshStandardMaterial({color:'#2a3648',map:t,roughnessMap:t,metalness:.45,roughness:1,envMapIntensity:.3})}
+function dress(i,neon){const G3=[bx(.7,.6,.6),cy(.2,.2,2.2),new V.DodecahedronGeometry(.45),bx(.12,1.4,.12),cy(.35,.35,1.5,16),bx(1.5,.2,.6),bx(1.1,.45,.4),cy(.5,.3,.6),cy(.6,.05,.25,20),new V.ConeGeometry(.3,2.6,4)][i],m=mat('#202834',.9,.33),l=mat('#000',0,1,neon,2);
+for(let x=-4;x<42;x+=2.1){const h=[.3,1.1,.35,.7,.75,.15,.22,.3,.9,1.3][i],o=mesh(scene,G3,m,x+R(),h,-1.9-R()*.4);o.rotation.y=R()*3;if(i==5)o.rotation.z=R()-.5;mesh(scene,bx(.3,.03,.03),l,o.position.x,h+.1,-1.45);if(i==4||i==7)glow(scene,neon,1.3,o.position.x,h+.3,-1.6)}}
+function apocalypse(neon){const rock=mat('#14100e',.4,.8),fire=mat('#220800',0,1,'#ff5a10',1.6);
+for(const[x,z,s]of[[2,-34,1.2],[34,-40,1.7]]){mesh(scene,cy(.8*s,1.6*s,9*s),fire,x,3*s,z);const cap=mesh(scene,sp(3.2*s,20),fire,x,8*s,z,1,.55,1),r=mesh(scene,tor(3*s,.5*s),rock,x,6.6*s,z);r.rotation.x=1.5708;glow(scene,'#ff6a18',13*s,x,7*s,z+3);set.push(t=>{cap.scale.x=cap.scale.z=1+Math.sin(t*.7+x)*.05;r.rotation.z=t*.2})}
+for(let i=0;i<3;i++){const g=grp(scene,i*15+3,-.6,-7.5);g.rotation.z=(i-1)*.35;mesh(g,bx(1.6,2.2,1),rock,0,1);mesh(g,sp(.6),rock,0,2.6);mesh(g,sp(.14),glowMat('#ff2418'),.2,2.65,.55);glow(g,'#ff2418',1,.2,2.65,.7);mesh(g,cy(.2,.3,2.8),rock,1.4,1).rotation.z=-.9;glow(g,'#ff7a20',2.4,-.8,.6,.8)}}
