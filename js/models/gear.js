@@ -22,10 +22,10 @@ if(t=='halo'||t=='crown')mesh(c,tor(.3,.014),L2,0,.34,-.2)}
 function tentacles(par,count,len,col){const out=[],m=mat('#171920',1,.22),tip=glowMat(col);for(let i=0;i<count;i++){const q=i%2?1:-1,row=i>>1;let g=grp(par,q*.1,.16-row*.13,-.14);g.rotation.z=-q*(.7+row*.6);const seg=[g];
 for(let s=0;s<6;s++){mesh(g,cy(.04-s*.004,.048-s*.004,len/6),m,0,len/12);mesh(g,sp(.05-s*.004),s%2?tip:m,0,0,0,1,.4,1);g=grp(g,0,len/6);seg.push(g)}
 for(const a of[-1,1])mesh(g,new V.ConeGeometry(.025,.26,4),tip,a*.06,.09).rotation.z=-a*.45;out.push({seg,q,i})}return out}
-function battleship(neon,type){const g=new V.Group,A=mat('#27344c',.95,.25),L2=glowMat(neon);mesh(g,new V.ConeGeometry(.32,1.7,6),A,.35).rotation.z=-1.5708;mesh(g,bx(.9,.36,.5),A,-.5);mesh(g,sp(.17),glowMat('#9feaff'),.1,.2,0,1.8,.7,.8);
+function battleship(neon,type){const g=new V.Group,A=mat('#7890bc',.85,.28),L2=glowMat(neon);mesh(g,new V.ConeGeometry(.32,1.7,6),A,.35).rotation.z=-1.5708;mesh(g,bx(.9,.36,.5),A,-.5);mesh(g,sp(.17),glowMat('#9feaff'),.1,.2,0,1.8,.7,.8);
 for(const q of[-1,1]){mesh(g,bx(.7,.05,1),A,-.55,-.05,q*.6).rotation.y=q*.5;mesh(g,bx(.6,.02,.05),L2,-.45,-.01,q*.95).rotation.y=q*.5;mesh(g,cy(.11,.14,.7),A,-.85,-.08,q*.35).rotation.z=1.5708;glow(g,neon,.9,-1.3,-.08,q*.35);mesh(g,cy(.03,.03,.8),L2,.1,-.14,q*.6).rotation.z=1.5708}
 if(type==1)for(const q of[-1,1]){mesh(g,new V.ConeGeometry(.18,1.8,5),A,.2,0,q*.9).rotation.z=-1.5708;mesh(g,bx(1.2,.03,.04),L2,.1,.17,q*.9)}
-if(type==2){mesh(g,bx(2.6,.45,.8),A,-.2,-.1);mesh(g,bx(.6,.45,.4),A,-.7,.38);for(const x of[-.1,.55]){mesh(g,sp(.18),A,x,.22);mesh(g,cy(.04,.04,.9),L2,x+.45,.27).rotation.z=1.5708}}
+if(type==2){for(const q of[-.42,.42])mesh(g,bx(2.6,.05,.03),L2,-.2,-.1,q);mesh(g,bx(2.6,.45,.8),A,-.2,-.1);mesh(g,bx(.6,.45,.4),A,-.7,.38);for(const x of[-.1,.55]){mesh(g,sp(.18),A,x,.22);mesh(g,cy(.04,.04,.9),L2,x+.45,.27).rotation.z=1.5708}}
 if(type==3){mesh(g,sp(1,32),A,-.2,0,0,1.1,.24,1.1);mesh(g,tor(1.15,.05),L2,-.2,0).rotation.x=1.5708}return g}
 let tr;const TC={};
 function thumb(key,build,dist,y){if(TC[key])return TC[key];if(!tr){tr=new V.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});tr.setSize(220,170);tr.outputEncoding=V.sRGBEncoding}

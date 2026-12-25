@@ -4,7 +4,7 @@ const V1=new V.Vector3,V2=new V.Vector3,Q1=new V.Quaternion,Q2=new V.Quaternion,
 function anchor(root,bone){const g=new V.Group;bone.add(g);root.updateMatrixWorld(true);g.quaternion.copy(bone.getWorldQuaternion(Q1)).invert();g.scale.setScalar(1/bone.getWorldScale(V1).x);return g}
 function rig(o){j_limbs=null;const good=o.hero||o.ally,src=GL[good?'s':'x'],root=new V.Group,body=grp(root),m=V.SkeletonUtils.clone(src.scene);body.add(m);if(good)m.rotation.y=Math.PI;
 m.traverse(c=>{if(!c.isMesh)return;c.frustumCulled=false;let M;const jt=/joint/i.test(c.name);
-if(good){M=c.material.clone();M.color.set(o.hero?SUITS[CFG.suit][1]:'#8d9a86');M.metalness=.6;M.roughness=.36;if(/visor/i.test(c.name)){M.map=null;M.emissive.set(o.trim);M.emissiveIntensity=3}}
+if(good){M=c.material.clone();M.color.set(o.hero?SUITS[CFG.suit][1]:'#8d9a86');if(o.hero&&['fins','cape','halo','crown'].includes(SUITS[CFG.suit][9]))M.map=null;M.metalness=.6;M.roughness=.36;if(/visor/i.test(c.name)){M.map=null;M.emissive.set(o.trim);M.emissiveIntensity=3}}
 else{M=mat(jt?'#3a0806':o.liquid?'#06090c':'#15161a',1,o.liquid?.06:.27);if(jt){M.emissive.set(o.trim);M.emissiveIntensity=.45}}M.skinning=true;c.material=M});
 const b=n=>m.getObjectByName('mixamorig'+n),mx=new V.AnimationMixer(m),acts=['idle','walk','run'].map((n,i)=>{const a=mx.clipAction(src.animations.find(c=>c.name.toLowerCase()==n));a.play();a.setEffectiveWeight(i?0:1);return a});
 mx.update(Math.random());
@@ -38,6 +38,7 @@ if(o.slide)y=-.62,legs=[[1.2,-.4],[1.5,1.5]],lean=-.9;
 if(o.wind)arms=[[-1.6,-2.4],[-2.3,-2.8]],lean=-.25;
 if(o.u!=null){let e=cl((o.u-.15)*1.8,0,1);e=e*e*(3-2*e);const a=o.combo==1?.2+e*2.8:3.3-e*3;arms=[[a*.6+.3,a+.5],[a,a+.25]];lean=.05+e*.4;blade=a+.45}
 if(o.hover)legs=[[-.15,-.45],[.2,-.2]];if(o.beam)arms=[[-.5,.1],[-.5,.1]],lean=-.12;
+if(o.reload)arms[0]=[.45,2.3];if(o.win)arms=[[.1,.4],[2.8,3.1]],lean=0;
 if(o.hurt)lean=-.4,arms=[[-1.3,-.9],[-1,-.4]];
 j.body.position.y+=(y-j.body.position.y)*s;j.body.rotation.x+=((o.fall?-Math.min(1.5,o.fall*3):0)-j.body.rotation.x)*s;
 j.root.updateMatrixWorld(true);const q=j.root.getWorldQuaternion(QR);
