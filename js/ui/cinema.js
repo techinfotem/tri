@@ -12,7 +12,7 @@ sun.position.set(v[3]+3,8,6);sun.target.position.set(v[3],0,0);const j=(R()-.5)*
 function deploy(){const k=L[8],z=BEAST[k]?1.5:T[k][4],big=k=='core'?2.6:BEAST[k]?1.5:1.25*z,x=p.x/100;$('#h').hidden=true;
 film([[5,LANDS[n][0],LANDS[n][5]+' Mission '+(lv+1)+': '+L[0]+'.',[0,6,17,7,3,-8],[22,2.5,11,26,2.5,-8]],
 [5,L[9],L[1]+'. Know your enemy.',[37.5,.4,z*3+3,40,big,0],[41,big+.3,z*2.4+1.6,40,big,0]],
-[3.5,'Commander Rohit','Team-Index, deploying.',[x+3.5,.4,5.5,x,2.6,0],[x+1.8,1.5,4.2,x,1.1,0]]],[actor(k,40)],x,()=>{$('#h').hidden=false})}
+[3.5,'Captain Rohit','Team-Index, deploying.',[x+3.5,.4,5.5,x,2.6,0],[x+1.8,1.5,4.2,x,1.1,0]]],[actor(k,40)],x,()=>{$('#h').hidden=false})}
 function prologue(){$('#m').style.display='none';film([[5,'2091','Nuclear fire turned the sky red.',[-4,9,22,8,5,-30],[10,4,15,18,4,-30]],
 [6,'The Termins','A machine army from beyond walks the ruins.',[27,.5,9,31,1.5,0],[40,2.5,8,37,1.3,0]],
 [5,'Team-Index','One captain still stands. Rohit carries the Source.',[3.5,.4,5.5,0,2.6,0],[1.5,1.5,4,0,1.15,0]]],['g','h','a','x','s'].map((k,i)=>actor(k,30+i*2.5)),0,()=>{$('#m').style.display='block'})}

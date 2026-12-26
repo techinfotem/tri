@@ -4,5 +4,5 @@ const IC={KeyJ:'M12 7a5 5 0 1 0 .1 0M12 1v3M20 4l-2 2M23 12h-3M20 20l-2-2M4 4l2 
 const svg=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 function quality(){ren.setPixelRatio(CFG.quality?Math.min(window.devicePixelRatio||1,1.5):1);bloom.enabled=!!CFG.quality;ren.shadowMap.enabled=!!CFG.quality;size()}
 const tall=window.matchMedia?matchMedia('(orientation:portrait) and (pointer:coarse)'):{};
-function go(i){hits=0;until=0;booms=[];start(i);AC&&AC.resume&&AC.resume();shown=0;k={};$('#h').hidden=false;$('#msg').hidden=true;world();deploy();try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
+function go(i){hits=0;until=0;booms=[];start(i);camX=4.5;AC&&AC.resume&&AC.resume();shown=0;k={};$('#h').hidden=false;$('#msg').hidden=true;world();deploy();try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
 function menu(){state='menu';cine=null;$('#intro').hidden=true;$('#m').style.display='block';$('#h').hidden=true;$('#msg').hidden=true;tab('Map');world()}

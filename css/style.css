@@ -27,3 +27,5 @@ body,button,input{font-family:Rajdhani,sans-serif;font-weight:700}h1,h2,h3,nav b
 #story img{width:22vh;height:22vh;border:2px solid #3cc8ff;border-radius:50%;box-shadow:0 0 30px #19b8ff}#story h1{font-size:9vh;margin:0}#story p{margin:.4vh}#story b{display:block;font-size:11vh;color:#fff;text-shadow:-3px 0 #ff2a5a,3px 0 #19d8ff,0 0 30px #19b8ff;animation:slam .7s 1.3s backwards}@keyframes slam{from{transform:scale(3);filter:blur(12px)}}
 #hg{position:fixed;inset:0;display:grid;grid-template:auto minmax(0,1fr)/30% 1fr 27%;gap:8px;padding:8px;pointer-events:none}#hg button,#hg .info{pointer-events:auto}#hg .bar{grid-column:1/-1;display:flex;gap:6px}#hg .bar button{flex:1}
 #hg .col{grid-row:2;grid-column:1;display:flex;flex-direction:column;gap:5px;overflow:auto;pointer-events:auto;touch-action:pan-y}#hg .col *{touch-action:pan-y;text-align:left;flex:none}#hg .info{grid-row:2;grid-column:3;align-self:end;background:#04101cdd;padding:10px;border-left:3px solid #19b8ff}#hg h2{margin:0;font-size:5vh}#hg p{margin:3px 0}
+
+#story{background:radial-gradient(#0a1a2e,#000 80%)}

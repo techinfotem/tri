@@ -12,7 +12,7 @@ ring.visible=p.nova>0;if(ring.visible){ring.position.set(X,1,0);ring.scale.setSc
 {const y=(G-p.y)/100;beam.visible=p.beam>0;beam.position.set(X+p.f*.25,y+1.35,.15);beam.rotation.y=p.f>0?0:Math.PI;beam.scale.set(1,1+Math.sin(t*50)*.18,1+Math.sin(t*50)*.18);jets.visible=p.hover||p.dash>0;jets.position.set(X,y,0);jets.scale.y=.8+R()*.5;palm.visible=p.blast>.12;palm.position.set(X+p.f*.7,y+1.3,.3)}
 const fl=L[2]=='flight';hero.root.visible=!fl;ship.visible=fl;if(fl){ship.position.set(X,(G-p.y)/100,0);ship.rotation.z=((k.KeyW?1:0)-(k.KeyS?1:0))*.25;ship.rotation.x=Math.sin(t*2)*.08;aura(-99,0,t,0)}
 const seen=new Set;for(const o of[...E,...A,...B,...Z]){seen.add(o);let g=M3.get(o);if(!g)M3.set(o,g=make(o));
-g.position.set(o.x/100,o.from?(G-o.y)/100:0,0);
+g.position.set(o.x/100,o.from?(G-o.y)/100:0,o.k===undefined&&!o.from&&!o.type?-1.3:0);
 if(o.from){g.rotation.z=Math.atan2(-o.vy,o.vx);if((o.m||o.tg)&&R()<.7)puff(g.position)}
 else if(o.type){if(g.act){const on=o.t>1;g.warn.visible=!on;g.act.visible=on||o.type=='bomb'&&o.t>0||o.type=='crusher';if(o.type=='bomb')g.act.position.y=Math.max(.3,6-o.t*6);if(o.type=='crusher')g.act.position.y=on?.5:4}}
 else if(o.k=='d'){g.position.y=(G-o.y)/100;g.rotation.y=L[2]=='flight'?0:o.f*1.2}
